@@ -1,0 +1,13 @@
+# Python dan Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# Keluaran sementara ketika notebook dijalankan ulang
+hasil_notebook/
+
+# Berkas sistem/editor
+.DS_Store
+Thumbs.db
+.vscode/

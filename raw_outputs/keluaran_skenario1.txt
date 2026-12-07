@@ -1,0 +1,32 @@
+SKENARIO 1 | status: Optimal | Z = Rp2,562,971.20 (cek dari solusi: Rp2,562,971.20)
+Variabel 1167 (biner 778), kendala 926, waktu solver 0.66 s
+P_min 305.89 kW | P_max 336.48 kW | beban puncak 336.48 kW | charger terpakai 15 (maks bersamaan 15 dari 15)
+Biaya energi Rp2,520,320 | penalti berbobot Rp42,652
+Pelanggaran kendala: tidak ada
+
+                 n  tunda  tunda_min  tunda_lebih   penalti
+kelas     sesi                                             
+BYD-SEWA  1     10  1.792        1.0        0.792   4919.27
+          2     10  4.392        1.0        3.392  12056.27
+BYD-TAKSI 1     15  1.000        1.0        0.000  12352.50
+          2     15  1.079        1.0        0.079  13323.54
+
+PEMERIKSAAN KENDALA
+K1  Energi tiap kunjungan terpenuhi
+      diperiksa : selisih terbesar |sum(delta*p) - e| (kWh)
+      hasil     : 0.00e+00   syarat: <= 0,01   -> Terpenuhi
+K2  Daya hanya bila terhubung dan <= daya terima
+      diperiksa : nilai terbesar p - r*z (kW); rasio p/r terbesar
+      hasil     : 3.55e-15; 1.000   syarat: <= 0; <= 1   -> Terpenuhi
+K3  Terhubung dalam satu blok
+      diperiksa : jumlah kunjungan dengan lebih dari satu blok
+      hasil     : 0   syarat: sama dengan 0   -> Terpenuhi
+K4  Kapasitas charger
+      diperiksa : jumlah mobil terhubung bersamaan terbesar; bentrok charger
+      hasil     : 15 (solver); 15 (jadwal rapi); 0   syarat: <= 15; = 0   -> Terpenuhi
+K5  Batas daya sambungan
+      diperiksa : beban puncak (kW)
+      hasil     : 336.48   syarat: <= 336.48   -> Terpenuhi
+K6  Domain variabel dan jendela waktu
+      diperiksa : p terkecil (kW); simpangan dari biner; pengisian di luar jendela
+      hasil     : -1.43e-14; 0.0e+00; 0   syarat: >= 0; 0; 0   -> Terpenuhi
